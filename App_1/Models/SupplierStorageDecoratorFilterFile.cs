@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,7 +15,7 @@ namespace App_1
         public string? Address { get; init; }
         public string? Email { get; init; }
         public string? Phone { get; init; }
-        public bool? Order { get; init; }
+        public string? OrderBy { get; init; }
         public bool? Reverse { get; init; }
 
         public SupplierStorageDecoratorFilterFile(ISupplierStorage storage)
@@ -26,17 +27,36 @@ namespace App_1
         {
             List<Supplier> resSuppliers = new List<Supplier>();
 
-            //for (int i = 0; count * i < storage.Count() && resSuppliers.Count < (ind + 1) * count; ++i)
-            //foreach (Supplier supplier in storage.GetN(i, count))
             foreach (Supplier supplier in storage.GetAll())
                 if (CheckSupplier(supplier))
                     resSuppliers.Add(supplier);
 
-            if (Order is not null && (bool)Order)
-                resSuppliers.Sort((a, b) => a.Name.CompareTo(b.Name));
-            if (Reverse is not null && (bool)Reverse)
-                resSuppliers.Reverse();
+            switch (OrderBy?.ToLower() ?? "id")
+            {
+                case "id":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Id, b.Id));
+                    break;
+                case "inn":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Inn, b.Inn));
+                    break;
+                case "name":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Name, b.Name));
+                    break;
+                case "address":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Address, b.Address));
+                    break;
+                case "email":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Email, b.Email));
+                    break;
+                case "phone":
+                    resSuppliers.Sort((a, b) => string.Compare(a.Phone, b.Phone));
+                    break;
+                default:
+                    throw new ArgumentException("Invalid sorting field");
+            }
 
+            if (Reverse == true)
+                resSuppliers.Reverse();
 
             return resSuppliers.Skip(ind * count).Take(count).ToArray();
         }

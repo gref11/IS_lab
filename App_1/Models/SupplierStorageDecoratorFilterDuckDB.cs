@@ -15,7 +15,7 @@ namespace App_1
         public string? Address { get; init; }
         public string? Email { get; init; }
         public string? Phone { get; init; }
-        public bool? Order { get; init; }
+        public string? OrderBy { get; init; }
         public bool? Reverse { get; init; }
         DuckDB.NET.Data.DuckDBCommand? command;
         DuckDB.NET.Data.DuckDBConnection connection;
@@ -96,19 +96,20 @@ namespace App_1
                 commandText += "AND email = $email\n";
             if (Phone is not null)
                 commandText += "AND phone = $phone\n";
-            if (Order is not null && (bool)Order)
-            {
-                commandText += "ORDER BY name\n";
-                if (Reverse is not null && (bool)Reverse)
-                    commandText += "DESC\n";
-            }
-            else
-            {
-                commandText += "ORDER BY id\n";
-                if (Reverse is not null && (bool)Reverse)
-                    commandText += "DESC\n";
-            }
-            commandText += "LIMIT $n OFFSET $k";
+
+            string[] allowedFields = { "id", "inn", "name", "address", "email", "phone" };
+
+            string orderField = OrderBy?.ToLower() ?? "id";
+
+            if (!allowedFields.Contains(orderField))
+                throw new ArgumentException("Invalid sorting field");
+
+            commandText += $"ORDER BY {orderField}";
+
+            if (Reverse == true)
+                commandText += " DESC";
+
+            commandText += "\nLIMIT $n OFFSET $k";
             command.CommandText = commandText;
 
         }
