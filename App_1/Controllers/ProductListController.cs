@@ -165,8 +165,8 @@ namespace App_1.Controllers
                 return;
 
             DialogResult result = MessageBox.Show(
-                "Вы действительно хотите удалить поставщика?",
-                "Удаление поставщика",
+                "Вы действительно хотите удалить товар?",
+                "Удаление товара",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question
             );

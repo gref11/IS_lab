@@ -45,7 +45,7 @@ namespace App_1.Controllers
 
             if (_product is null)
             {
-                _view.LabelTitle.Text = "Новый поставщик";
+                _view.LabelTitle.Text = "Новый товар";
                 return;
             }
 
