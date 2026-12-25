@@ -1,17 +1,18 @@
 ﻿
 using App_1.Views;
-using App_1.Models;
-using App_1.Controllers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using App_1.Models.Supplier;
+using App_1.Models.Supplier.Storage;
+using App_1.Models.Supplier.Storage.Decorators;
 
 namespace App_1
 {
-    internal class ListSupplierController
+    internal class SupplierListController
     {
-        private readonly ListSupplierView _view;
+        private readonly SupplierListView _view;
         private readonly IObservableSupplierStorage _storage;
         private int _page = 0;
         private int _pageSize = 10;
@@ -22,7 +23,7 @@ namespace App_1
         private readonly ToolStripMenuItem _openItem = new ToolStripMenuItem("Открыть");
         private readonly ToolStripMenuItem _deleteItem = new ToolStripMenuItem("Удалить");
 
-        public ListSupplierController(ListSupplierView view, IObservableSupplierStorage storage)
+        public SupplierListController(SupplierListView view, IObservableSupplierStorage storage)
         {
             _view = view;
             _storage = storage;

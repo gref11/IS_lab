@@ -1,5 +1,5 @@
-﻿
-using App_1.Models;
+﻿using App_1.Models.Supplier;
+using App_1.Models.Supplier.Storage;
 using App_1.Views;
 using System;
 using System.Drawing;

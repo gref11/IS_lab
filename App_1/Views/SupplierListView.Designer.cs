@@ -1,6 +1,6 @@
 ﻿namespace App_1.Views
 {
-    partial class ListSupplierView
+    partial class SupplierListView
     {
         /// <summary>
         /// Required designer variable.

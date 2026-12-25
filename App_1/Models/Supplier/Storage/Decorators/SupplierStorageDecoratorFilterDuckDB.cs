@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace App_1
+namespace App_1.Models.Supplier.Storage.Decorators
 {
     internal class SupplierStorageDecoratorFilterDuckDB : SupplierStorageDecorator, IStorageDuckDB
     {
@@ -17,8 +17,8 @@ namespace App_1
         public string? Phone { get; init; }
         public string? OrderBy { get; init; }
         public bool? Reverse { get; init; }
-        DuckDB.NET.Data.DuckDBCommand? command;
-        DuckDB.NET.Data.DuckDBConnection connection;
+        DuckDBCommand? command;
+        DuckDBConnection connection;
 
 
         public SupplierStorageDecoratorFilterDuckDB(ISupplierStorage storage)

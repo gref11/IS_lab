@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace App_1
+namespace App_1.Models.Supplier.Storage
 {
     internal abstract class SupplierStorageFile : ISupplierStorage
     {

@@ -13,4 +13,11 @@
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\Supply\" />
+    <Folder Include="Models\Warehouse\" />
+    <Folder Include="Models\Product\" />
+    <Folder Include="Models\ProductInWarehouse\" />
+  </ItemGroup>
+
 </Project>

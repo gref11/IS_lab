@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace App_1.Views
 {
-    public partial class ListSupplierView : Form
+    public partial class SupplierListView : Form
     {
-        public ListSupplierView()
+        public SupplierListView()
         {
             InitializeComponent();
         }

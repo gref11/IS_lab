@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace App_1
+namespace App_1.Models.Supplier
 {
     internal class Supplier
     {
@@ -215,12 +215,12 @@ namespace App_1
 
         public override string ToString()
         {
-            return String.Format("Supplier object -- id: {0}; inn: {1}; name: {2}; address: {3}; email: {4}; phone: {5}\n", id, inn, name, address, email, phone);
+            return string.Format("Supplier object -- id: {0}; inn: {1}; name: {2}; address: {3}; email: {4}; phone: {5}\n", id, inn, name, address, email, phone);
         }
 
         public string ToShortString()
         {
-            return String.Format("Supplier object -- id: {0}; inn: {1}; name: {2};", id, inn, name);
+            return string.Format("Supplier object -- id: {0}; inn: {1}; name: {2};", id, inn, name);
         }
 
         public override bool Equals(object? obj)

@@ -1,4 +1,5 @@
 ﻿using App_1.Models;
+using App_1.Models.Supplier.Storage;
 using App_1.Views;
 
 namespace App_1
@@ -11,9 +12,9 @@ namespace App_1
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            ListSupplierView listSupplierView = new ListSupplierView();
+            SupplierListView listSupplierView = new SupplierListView();
             IObservableSupplierStorage storage = new ObservableSupplierStorage(SupplierStorageSingletonDuckDB.GetStorage("shop.duckdb"));
-            ListSupplierController listSupplierController = new ListSupplierController(listSupplierView, storage);
+            SupplierListController listSupplierController = new SupplierListController(listSupplierView, storage);
 
             Application.Run(listSupplierView);
         }

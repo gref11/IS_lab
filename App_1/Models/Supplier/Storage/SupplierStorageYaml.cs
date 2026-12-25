@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using YamlDotNet.Serialization;
 
-namespace App_1
+namespace App_1.Models.Supplier.Storage
 {
     internal class SupplierStorageYaml : SupplierStorageFile
     {

@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace App_1
+namespace App_1.Models.Supplier
 {
     internal class ShortSupplier
     {
@@ -97,7 +97,7 @@ namespace App_1
 
         public override string ToString()
         {
-            return String.Format("Supplier object -- id: {0}; inn: {1}; name: {2}\n", id, inn, name);
+            return string.Format("Supplier object -- id: {0}; inn: {1}; name: {2}\n", id, inn, name);
         }
 
         public bool Equals(object? obj)

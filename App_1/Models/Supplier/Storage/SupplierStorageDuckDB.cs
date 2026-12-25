@@ -6,21 +6,21 @@ using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace App_1
+namespace App_1.Models.Supplier.Storage
 {
     internal class SupplierStorageDuckDB : ISupplierStorage, IStorageDuckDB
     {
-        DuckDB.NET.Data.DuckDBConnection connection;
-        DuckDB.NET.Data.DuckDBCommand commandAdd;
-        DuckDB.NET.Data.DuckDBCommand commandCount;
-        DuckDB.NET.Data.DuckDBCommand commandDelete;
-        DuckDB.NET.Data.DuckDBCommand commandGetAll;
-        DuckDB.NET.Data.DuckDBCommand commandGetById;
-        DuckDB.NET.Data.DuckDBCommand commandGetN;
-        DuckDB.NET.Data.DuckDBCommand commandUpdate;
+        DuckDBConnection connection;
+        DuckDBCommand commandAdd;
+        DuckDBCommand commandCount;
+        DuckDBCommand commandDelete;
+        DuckDBCommand commandGetAll;
+        DuckDBCommand commandGetById;
+        DuckDBCommand commandGetN;
+        DuckDBCommand commandUpdate;
         public SupplierStorageDuckDB(string fileName)
         {
-            connection = new DuckDBConnection(String.Format("Data Source={0}", fileName));
+            connection = new DuckDBConnection(string.Format("Data Source={0}", fileName));
             connection.Open();
 
             commandAdd = connection.CreateCommand();

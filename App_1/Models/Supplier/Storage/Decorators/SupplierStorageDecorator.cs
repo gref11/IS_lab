@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace App_1
+namespace App_1.Models.Supplier.Storage.Decorators
 {
     internal abstract class SupplierStorageDecorator : ISupplierStorage
     {
