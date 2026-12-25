@@ -171,7 +171,7 @@ namespace App_1.Models.Supplier
 
         static bool ValidateName(string name)
         {
-            string pattern = @"^[a-zA-Z\ а-яА-Я.]{3,}$";
+            string pattern = @"^[a-zA-Zа-яА-Я0-9\ .,\-]{3,}$";
             Regex rg = new Regex(pattern);
 
             if (rg.IsMatch(name))
@@ -182,7 +182,7 @@ namespace App_1.Models.Supplier
 
         static bool ValidateAddress(string address)
         {
-            string pattern = @"^[a-zA-Z\ 0-9]{3,}$";
+            string pattern = @"^[А-Яа-яa-zA-Z0-9\.\,\-\ ]{3,}$";
             Regex rg = new Regex(pattern);
 
             if (rg.IsMatch(address))
