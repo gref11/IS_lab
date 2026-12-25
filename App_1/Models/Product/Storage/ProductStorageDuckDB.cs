@@ -49,7 +49,7 @@ namespace App_1.Models.Product.Storage
             commandGetById = connection.CreateCommand();
             commandGetById.CommandText = """
                 SELECT * 
-                FROM SUPPLIERS
+                FROM products
                 WHERE id = $id
                 """;
 
