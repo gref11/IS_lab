@@ -1,35 +1,4 @@
-﻿/*
-using App_1;
-using DuckDB.NET.Data;
-
-//var con = new DuckDBConnection("Data Source=shop.duckdb");
-//con.Open();
-
-//var commandCreateSeq = con.CreateCommand();
-//commandCreateSeq.CommandText = """
-//    CREATE SEQUENCE supplier_id START 1;
-//    """;
-
-//commandCreateSeq.ExecuteNonQuery();
-
-//var commandCreate = con.CreateCommand();
-//commandCreate.CommandText = """
-//    CREATE TABLE suppliers (
-//        id INTEGER DEFAULT nextval('supplier_id') PRIMARY KEY,
-//        inn VARCHAR UNIQUE,
-//        name VARCHAR,
-//        address VARCHAR,
-//        email VARCHAR,
-//        phone VARCHAR
-//    )
-//    """;
-
-//commandCreate.ExecuteNonQuery();
-*/
-
-using App_1.Models;
-using App_1.Models.Supplier.Storage;
-using App_1.Views;
+﻿using App_1.Views;
 using DuckDB.NET.Data;
 
 namespace App_1
@@ -39,6 +8,68 @@ namespace App_1
         [STAThread]
         static void Main()
         {
+            var con = new DuckDBConnection("Data Source=shop.duckdb");
+            con.Open();
+
+            var commandCreateSeq = con.CreateCommand();
+            commandCreateSeq.CommandText = """
+                CREATE SEQUENCE IF NOT EXISTS supplier_id START 1;
+                """;
+
+            commandCreateSeq.ExecuteNonQuery();
+
+            var commandCreateTable = con.CreateCommand();
+            commandCreateTable.CommandText = """
+                CREATE TABLE IF NOT EXISTS suppliers (
+                    id INTEGER DEFAULT nextval('supplier_id') PRIMARY KEY,
+                    inn VARCHAR UNIQUE,
+                    name VARCHAR,
+                    address VARCHAR,
+                    email VARCHAR,
+                    phone VARCHAR
+                )
+                """;
+
+            commandCreateTable.ExecuteNonQuery();
+
+            commandCreateSeq = con.CreateCommand();
+            commandCreateSeq.CommandText = """
+                CREATE SEQUENCE IF NOT EXISTS product_id START 1;
+                """;
+
+            commandCreateSeq.ExecuteNonQuery();
+
+            commandCreateTable = con.CreateCommand();
+            commandCreateTable.CommandText = """
+                CREATE TABLE IF NOT EXISTS products (
+                    id INTEGER DEFAULT nextval('product_id') PRIMARY KEY,
+                    sku VARCHAR UNIQUE,
+                    name VARCHAR,
+                    price DOUBLE
+                )
+                """;
+
+            commandCreateTable.ExecuteNonQuery();
+
+            commandCreateSeq = con.CreateCommand();
+            commandCreateSeq.CommandText = """
+                CREATE SEQUENCE IF NOT EXISTS warehouse_id START 1;
+                """;
+
+            commandCreateSeq.ExecuteNonQuery();
+
+            commandCreateTable = con.CreateCommand();
+            commandCreateTable.CommandText = """
+                CREATE TABLE IF NOT EXISTS warehouses (
+                    id INTEGER DEFAULT nextval('warehouse_id') PRIMARY KEY,
+                    name VARCHAR,
+                    address VARCHAR UNIQUE
+                )
+                """;
+
+            commandCreateTable.ExecuteNonQuery();
+
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
