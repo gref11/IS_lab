@@ -17,5 +17,11 @@
     <Compile Update="Views\SupplierEditView.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Views\WarehouseEditView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Views\WarehouseListView.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 </Project>
