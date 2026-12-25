@@ -134,7 +134,7 @@ namespace App_1.Models.Product
 
         public string ToShortString()
         {
-            return string.Format("Supplier object -- id: {0}; sku: {1}; name: {2};", id, sku, name);
+            return string.Format("Product object -- id: {0}; sku: {1}; name: {2};", id, sku, name);
         }
 
         public override bool Equals(object? obj)

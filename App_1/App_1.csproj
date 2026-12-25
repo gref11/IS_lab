@@ -16,8 +16,8 @@
   <ItemGroup>
     <Folder Include="Models\Supply\" />
     <Folder Include="Models\Warehouse\" />
-    <Folder Include="Models\Product\" />
-    <Folder Include="Models\ProductInWarehouse\" />
+	  <Folder Include="Models\Product\" />
+	  <Folder Include="Models\ProductInWarehouse\" />
   </ItemGroup>
 
 </Project>
