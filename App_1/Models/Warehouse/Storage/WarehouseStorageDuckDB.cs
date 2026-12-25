@@ -24,8 +24,8 @@ namespace App_1.Models.Warehouse.Storage
 
             commandAdd = connection.CreateCommand();
             commandAdd.CommandText = """
-                INSERT INTO warehouses (address, name, price)
-                VALUES ($address, $name, $price)
+                INSERT INTO warehouses (name, address)
+                VALUES ($name, $address)
                 RETURNING id
                 """;
 
@@ -63,9 +63,8 @@ namespace App_1.Models.Warehouse.Storage
             commandUpdate = connection.CreateCommand();
             commandUpdate.CommandText = """
                 UPDATE warehouses
-                SET address = $address,
-                    name = $name,
-                    price = $price
+                SET name = $name, 
+                    address = $address
                 WHERE id = $id
                 """;
         }
