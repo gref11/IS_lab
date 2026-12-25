@@ -109,7 +109,7 @@
         private NumericUpDown numericPageSize;
         private NumericUpDown numericPage;
 
-        public DataGridView DataGridViewProduct => dataGridViewProduct;
+        public DataGridView DataGridViewProducts => dataGridViewProduct;
         public NumericUpDown NumericPage => numericPage;
         public NumericUpDown NumericPageSize => numericPageSize;
         public Button ButtonAdd => buttonAdd;
