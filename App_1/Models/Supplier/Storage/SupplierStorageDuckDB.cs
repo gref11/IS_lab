@@ -1,4 +1,5 @@
 ﻿using DuckDB.NET.Data;
+using DuckDB.NET.Native;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -83,7 +84,23 @@ namespace App_1.Models.Supplier.Storage
             commandAdd.Parameters.Add(new DuckDBParameter("email", supplier.Email));
             commandAdd.Parameters.Add(new DuckDBParameter("phone", supplier.Phone));
 
-            string newId = Convert.ToString(commandAdd.ExecuteScalar());
+            string newId;
+
+            try
+            {
+                newId = Convert.ToString(commandAdd.ExecuteScalar());
+
+            }
+            catch (DuckDBException ex)
+            { 
+                if (ex.ErrorType == DuckDBErrorType.Constraint)
+                {
+                    throw new Exception("Поставщик с таким ИНН уже существует!");
+                } else
+                {
+                    throw new Exception("Неизвестная ошибка: " + ex.Message);
+                }
+            }
 
             commandAdd.Parameters.Clear();
 
@@ -197,7 +214,21 @@ namespace App_1.Models.Supplier.Storage
             commandUpdate.Parameters.Add(new DuckDBParameter("email", supplier.Email));
             commandUpdate.Parameters.Add(new DuckDBParameter("phone", supplier.Phone));
 
-            commandUpdate.ExecuteNonQuery();
+            try
+            {
+                commandUpdate.ExecuteNonQuery();
+            }
+            catch (DuckDBException ex)
+            {
+                if (ex.ErrorType == DuckDBErrorType.Constraint)
+                {
+                    throw new Exception("Поставщик с таким ИНН уже существует!");
+                }
+                else
+                {
+                    throw new Exception("Неизвестная ошибка: " + ex.Message);
+                }
+            }
 
             commandUpdate.Parameters.Clear();
         }
