@@ -12,8 +12,8 @@ namespace App_1.Models.ProductMovement.Storage.Decorators
         public string? Id { get; init; }
         public string? ProductId { get; init; }
         public string? SupplierId { get; init; }
-        public string? warehouseId { get; init; }
-        public DateTime? movementDate { get; init; }
+        public string? WarehouseId { get; init; }
+        public DateTime? MovementDate { get; init; }
         public double? Amount { get; init; }
         public string? OrderBy { get; init; }
         public bool? Reverse { get; init; }
@@ -36,16 +36,16 @@ namespace App_1.Models.ProductMovement.Storage.Decorators
                 case "id":
                     resProductMovements.Sort((a, b) => string.Compare(a.Id, b.Id));
                     break;
-                case "productId":
+                case "productid":
                     resProductMovements.Sort((a, b) => string.Compare(a.ProductId, b.ProductId));
                     break;
-                case "supplierId":
+                case "supplierid":
                     resProductMovements.Sort((a, b) => string.Compare(a.SupplierId, b.SupplierId));
                     break;
-                case "warehouseId":
+                case "warehouseid":
                     resProductMovements.Sort((a, b) => string.Compare(a.WarehouseId, b.WarehouseId));
                     break;
-                case "movementDate":
+                case "movementdate":
                     resProductMovements.Sort((a, b) => DateTime.Compare(a.MovementDate, b.MovementDate));
                     break;
                 case "amount":
