@@ -43,12 +43,14 @@ namespace App_1.Views
             labelTitle = new Label();
             textBoxAmount = new TextBox();
             label5 = new Label();
+            dateTimePickerMovementDate = new DateTimePicker();
+            label6 = new Label();
             SuspendLayout();
             // 
             // buttonCancel
             // 
             buttonCancel.BackColor = SystemColors.ButtonFace;
-            buttonCancel.Location = new Point(376, 435);
+            buttonCancel.Location = new Point(376, 502);
             buttonCancel.Margin = new Padding(5, 6, 5, 6);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(206, 46);
@@ -59,7 +61,7 @@ namespace App_1.Views
             // buttonSave
             // 
             buttonSave.BackColor = SystemColors.ButtonFace;
-            buttonSave.Location = new Point(54, 435);
+            buttonSave.Location = new Point(54, 502);
             buttonSave.Margin = new Padding(5, 6, 5, 6);
             buttonSave.Name = "buttonSave";
             buttonSave.Size = new Size(206, 46);
@@ -173,12 +175,32 @@ namespace App_1.Views
             label5.TabIndex = 22;
             label5.Text = "Количество:";
             // 
+            // dateTimePickerMovementDate
+            // 
+            dateTimePickerMovementDate.Location = new Point(248, 426);
+            dateTimePickerMovementDate.Name = "dateTimePickerMovementDate";
+            dateTimePickerMovementDate.Size = new Size(334, 35);
+            dateTimePickerMovementDate.TabIndex = 24;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(55, 430);
+            label6.Margin = new Padding(5, 0, 5, 0);
+            label6.Name = "label6";
+            label6.RightToLeft = RightToLeft.No;
+            label6.Size = new Size(166, 30);
+            label6.TabIndex = 25;
+            label6.Text = "Дата движения:";
+            // 
             // ProductMovementEditView
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(641, 539);
+            ClientSize = new Size(641, 597);
+            Controls.Add(label6);
+            Controls.Add(dateTimePickerMovementDate);
             Controls.Add(textBoxAmount);
             Controls.Add(label5);
             Controls.Add(buttonCancel);
@@ -213,11 +235,14 @@ namespace App_1.Views
         private Label labelTitle;
         private TextBox textBoxAmount;
         private Label label5;
+        private DateTimePicker dateTimePickerMovementDate;
+        private Label label6;
 
         public TextBox TextBoxId => textBoxId;
         public TextBox TextBoxProductId => textBoxProductId;
         public TextBox TextBoxSupplierId => textBoxSupplierId;
         public TextBox TextBoxWarehouseId => textBoxWarehouseId;
+        public DateTimePicker DateTimePickerMovementDate => dateTimePickerMovementDate;
         public TextBox TextBoxAmount => textBoxAmount;
         public Button ButtonSave => buttonSave;
         public Button ButtonCancel => buttonCancel;
