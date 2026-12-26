@@ -69,6 +69,31 @@ namespace App_1
 
             commandCreateTable.ExecuteNonQuery();
 
+            commandCreateSeq = con.CreateCommand();
+            commandCreateSeq.CommandText = """
+                CREATE SEQUENCE IF NOT EXISTS movement_id START 1;
+                """;
+
+            commandCreateSeq.ExecuteNonQuery();
+
+            commandCreateTable = con.CreateCommand();
+            commandCreateTable.CommandText = """
+                CREATE TABLE IF NOT EXISTS productMovements (
+                    id INTEGER DEFAULT nextval('movement_id') PRIMARY KEY,
+                    product_id INTEGER,
+                    supplier_id INTEGER,
+                    warehouse_id INTEGER,
+                    movement_date TIMESTAMP,
+                    amount DOUBLE,
+
+                    FOREIGN KEY (product_id) REFERENCES products(id),
+                    FOREIGN KEY (supplier_id) REFERENCES suppliers(id),
+                    FOREIGN KEY (warehouse_id) REFERENCES warehouses(id)
+                )
+                """;
+
+            commandCreateTable.ExecuteNonQuery();
+
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

@@ -2,6 +2,7 @@
 using App_1.Models.Product.Storage;
 using App_1.Models.Supplier.Storage;
 using App_1.Models.Warehouse.Storage;
+using App_1.Models.ProductMovement.Storage;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +20,7 @@ namespace App_1.Views
         IObservableSupplierStorage _supplierStorage = new ObservableSupplierStorage(SupplierStorageSingletonDuckDB.GetStorage("shop.duckdb"));
         ObservableProductStorage _productStorage = new ObservableProductStorage(ProductStorageSingletonDuckDB.GetStorage("shop.duckdb"));
         ObservableWarehouseStorage _warehouseStorage = new ObservableWarehouseStorage(WarehouseStorageSingletonDuckDB.GetStorage("shop.duckdb"));
+        ObservableProductMovementStorage _productMovementStorage = new ObservableProductMovementStorage(ProductMovementStorageSingletonDuckDB.GetStorage("shop.duckdb"));
 
         public MainView()
         {
@@ -51,20 +53,10 @@ namespace App_1.Views
 
         public void OpenSupplyListView(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            SupplierListView listSupplierView = new SupplierListView();
-            IObservableSupplierStorage storage = new ObservableSupplierStorage(SupplierStorageSingletonDuckDB.GetStorage("shop.duckdb"));
-            SupplierListController listSupplierController = new SupplierListController(listSupplierView, storage);
+            ProductMovementListView listproductMovementView = new ProductMovementListView();
+            ProductMovementListController listproductMovementController = new ProductMovementListController(listproductMovementView, _productMovementStorage);
 
-            listSupplierView.Show();
-        }
-
-        public void OpenProductInWarehouseListView(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            SupplierListView listSupplierView = new SupplierListView();
-            IObservableSupplierStorage storage = new ObservableSupplierStorage(SupplierStorageSingletonDuckDB.GetStorage("shop.duckdb"));
-            SupplierListController listSupplierController = new SupplierListController(listSupplierView, storage);
-
-            listSupplierView.Show();
+            listproductMovementView.Show();
         }
     }
 }

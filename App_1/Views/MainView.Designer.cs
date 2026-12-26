@@ -34,16 +34,16 @@
             linkLabelProducts = new LinkLabel();
             linkLabelWarehouses = new LinkLabel();
             linkLabelSupply = new LinkLabel();
-            linkLabelProductInWarehouse = new LinkLabel();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 14F);
-            label1.Location = new Point(30, 25);
+            label1.Location = new Point(51, 50);
+            label1.Margin = new Padding(5, 0, 5, 0);
             label1.Name = "label1";
-            label1.Size = new Size(193, 25);
+            label1.Size = new Size(332, 45);
             label1.TabIndex = 0;
             label1.Text = "Начальная страница";
             // 
@@ -51,18 +51,20 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F);
-            label2.Location = new Point(30, 65);
+            label2.Location = new Point(51, 130);
+            label2.Margin = new Padding(5, 0, 5, 0);
             label2.Name = "label2";
-            label2.Size = new Size(73, 21);
+            label2.Size = new Size(130, 38);
             label2.TabIndex = 1;
             label2.Text = "Таблицы";
             // 
             // linkLabelSuppliers
             // 
             linkLabelSuppliers.AutoSize = true;
-            linkLabelSuppliers.Location = new Point(30, 100);
+            linkLabelSuppliers.Location = new Point(51, 200);
+            linkLabelSuppliers.Margin = new Padding(5, 0, 5, 0);
             linkLabelSuppliers.Name = "linkLabelSuppliers";
-            linkLabelSuppliers.Size = new Size(77, 15);
+            linkLabelSuppliers.Size = new Size(132, 30);
             linkLabelSuppliers.TabIndex = 2;
             linkLabelSuppliers.TabStop = true;
             linkLabelSuppliers.Text = "Поставщики";
@@ -71,9 +73,10 @@
             // linkLabelProducts
             // 
             linkLabelProducts.AutoSize = true;
-            linkLabelProducts.Location = new Point(30, 125);
+            linkLabelProducts.Location = new Point(51, 250);
+            linkLabelProducts.Margin = new Padding(5, 0, 5, 0);
             linkLabelProducts.Name = "linkLabelProducts";
-            linkLabelProducts.Size = new Size(49, 15);
+            linkLabelProducts.Size = new Size(85, 30);
             linkLabelProducts.TabIndex = 3;
             linkLabelProducts.TabStop = true;
             linkLabelProducts.Text = "Товары";
@@ -82,9 +85,10 @@
             // linkLabelWarehouses
             // 
             linkLabelWarehouses.AutoSize = true;
-            linkLabelWarehouses.Location = new Point(30, 150);
+            linkLabelWarehouses.Location = new Point(51, 300);
+            linkLabelWarehouses.Margin = new Padding(5, 0, 5, 0);
             linkLabelWarehouses.Name = "linkLabelWarehouses";
-            linkLabelWarehouses.Size = new Size(49, 15);
+            linkLabelWarehouses.Size = new Size(84, 30);
             linkLabelWarehouses.TabIndex = 4;
             linkLabelWarehouses.TabStop = true;
             linkLabelWarehouses.Text = "Склады";
@@ -93,38 +97,28 @@
             // linkLabelSupply
             // 
             linkLabelSupply.AutoSize = true;
-            linkLabelSupply.Location = new Point(30, 175);
+            linkLabelSupply.Location = new Point(51, 350);
+            linkLabelSupply.Margin = new Padding(5, 0, 5, 0);
             linkLabelSupply.Name = "linkLabelSupply";
-            linkLabelSupply.Size = new Size(103, 15);
+            linkLabelSupply.Size = new Size(185, 30);
             linkLabelSupply.TabIndex = 5;
             linkLabelSupply.TabStop = true;
             linkLabelSupply.Text = "Движения товара";
             linkLabelSupply.LinkClicked += OpenSupplyListView;
             // 
-            // linkLabelProductInWarehouse
-            // 
-            linkLabelProductInWarehouse.AutoSize = true;
-            linkLabelProductInWarehouse.Location = new Point(30, 200);
-            linkLabelProductInWarehouse.Name = "linkLabelProductInWarehouse";
-            linkLabelProductInWarehouse.Size = new Size(110, 15);
-            linkLabelProductInWarehouse.TabIndex = 6;
-            linkLabelProductInWarehouse.TabStop = true;
-            linkLabelProductInWarehouse.Text = "Товары на складах";
-            linkLabelProductInWarehouse.LinkClicked += OpenProductInWarehouseListView;
-            // 
             // MainView
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(12F, 30F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(800, 450);
-            Controls.Add(linkLabelProductInWarehouse);
+            ClientSize = new Size(759, 630);
             Controls.Add(linkLabelSupply);
             Controls.Add(linkLabelWarehouses);
             Controls.Add(linkLabelProducts);
             Controls.Add(linkLabelSuppliers);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(5, 6, 5, 6);
             Name = "MainView";
             Text = "MainView";
             ResumeLayout(false);
@@ -139,6 +133,5 @@
         private LinkLabel linkLabelProducts;
         private LinkLabel linkLabelWarehouses;
         private LinkLabel linkLabelSupply;
-        private LinkLabel linkLabelProductInWarehouse;
     }
 }
