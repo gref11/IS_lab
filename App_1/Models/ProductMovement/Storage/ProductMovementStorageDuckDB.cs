@@ -25,7 +25,7 @@ namespace App_1.Models.ProductMovement.Storage
 
             commandAdd = connection.CreateCommand();
             commandAdd.CommandText = """
-                INSERT INTO productMovements (productId, supplierId, warehouseId, movementDate, amount)
+                INSERT INTO productMovements (product_id, supplier_id, warehouse_id, movement_date, amount)
                 VALUES ($productId, $supplierId, $warehouseId, $movementDate, $amount)
                 RETURNING id
                 """;
@@ -64,10 +64,10 @@ namespace App_1.Models.ProductMovement.Storage
             commandUpdate = connection.CreateCommand();
             commandUpdate.CommandText = """
                 UPDATE productMovements
-                SET productId = $productId,
-                    supplierId = $supplierId,
-                    warehouseId = $warehouseId,
-                    movementDate = $movementDate,
+                SET product_id = $productId,
+                    supplier_id = $supplierId,
+                    warehouse_id = $warehouseId,
+                    movement_date = $movementDate,
                     amount = $amount
                 WHERE id = $id
                 """;
@@ -76,8 +76,8 @@ namespace App_1.Models.ProductMovement.Storage
             commandBalance.CommandText = """
                 SELECT sum(amount)
                 FROM productMovement
-                WHERE productId = $productId,
-                    warehouseId = $warehouseId
+                WHERE product_id = $productId,
+                    warehouse_id = $warehouseId
                 """;
         }
 
@@ -124,10 +124,10 @@ namespace App_1.Models.ProductMovement.Storage
             {
                 ProductMovement productMovement = new ProductMovement(
                         Convert.ToString(reader["id"]),
-                        Convert.ToString(reader["productId"]),
-                        Convert.ToString(reader["supplierId"]),
-                        Convert.ToString(reader["warehouseId"]),
-                        Convert.ToDateTime(reader["movementDate"]),
+                        Convert.ToString(reader["product_id"]),
+                        Convert.ToString(reader["supplier_id"]),
+                        Convert.ToString(reader["warehouse_id"]),
+                        Convert.ToDateTime(reader["movement_date"]),
                         Convert.ToDouble(reader["amount"])
                     );
 
@@ -148,10 +148,10 @@ namespace App_1.Models.ProductMovement.Storage
 
             var productMovement = new ProductMovement(
                     Convert.ToString(reader["id"]),
-                    Convert.ToString(reader["productId"]),
-                    Convert.ToString(reader["supplierId"]),
-                    Convert.ToString(reader["warehouseId"]),
-                    Convert.ToDateTime(reader["movementDate"]),
+                    Convert.ToString(reader["product_id"]),
+                    Convert.ToString(reader["supplier_id"]),
+                    Convert.ToString(reader["warehouse_id"]),
+                    Convert.ToDateTime(reader["movement_date"]),
                     Convert.ToDouble(reader["amount"])
                 );
 
@@ -173,10 +173,10 @@ namespace App_1.Models.ProductMovement.Storage
             {
                 ProductMovement productMovement = new ProductMovement(
                         Convert.ToString(reader["id"]),
-                        Convert.ToString(reader["productId"]),
-                        Convert.ToString(reader["supplierId"]),
-                        Convert.ToString(reader["warehouseId"]),
-                        Convert.ToDateTime(reader["movementDate"]),
+                        Convert.ToString(reader["product_id"]),
+                        Convert.ToString(reader["supplier_id"]),
+                        Convert.ToString(reader["warehouse_id"]),
+                        Convert.ToDateTime(reader["movement_date"]),
                         Convert.ToDouble(reader["amount"])
                     );
 
